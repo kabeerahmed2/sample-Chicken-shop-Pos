@@ -1,0 +1,7 @@
+node_modules/
+dist/
+bismillah.db
+bismillah.db-shm
+bismillah.db-wal
+.env
+.DS_Store
