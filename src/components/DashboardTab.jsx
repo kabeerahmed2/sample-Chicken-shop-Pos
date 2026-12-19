@@ -187,11 +187,10 @@ export default function DashboardTab({ onNavigate, onToast }) {
             <button
               key={p.id}
               onClick={() => setPeriod(p.id)}
-              className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition active:scale-95 ${
-                period === p.id
-                  ? 'bg-slate-900 text-white shadow-sm'
-                  : 'bg-white text-slate-700 border border-slate-200'
-              }`}
+              className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition active:scale-95 ${period === p.id
+                ? 'bg-slate-900 text-white shadow-sm'
+                : 'bg-white text-slate-700 border border-slate-200'
+                }`}
             >
               {p.label}
             </button>
@@ -241,11 +240,10 @@ export default function DashboardTab({ onNavigate, onToast }) {
         <>
           {/* 3. Simple Bachat (Net Profit) Hero Card */}
           <div
-            className={`rounded-2xl p-5 text-white shadow-md ${
-              isProfitPositive
-                ? 'bg-gradient-to-br from-slate-900 to-emerald-950'
-                : 'bg-gradient-to-br from-slate-900 to-red-950'
-            }`}
+            className={`rounded-2xl p-5 text-white shadow-md ${isProfitPositive
+              ? 'bg-gradient-to-br from-slate-900 to-emerald-950'
+              : 'bg-gradient-to-br from-slate-900 to-red-950'
+              }`}
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -260,9 +258,8 @@ export default function DashboardTab({ onNavigate, onToast }) {
                   </span>
                 </div>
                 <div
-                  className={`mt-1 text-3xl sm:text-4xl font-extrabold tracking-tight ${
-                    isProfitPositive ? 'text-emerald-400' : 'text-red-400'
-                  }`}
+                  className={`mt-1 text-3xl sm:text-4xl font-extrabold tracking-tight ${isProfitPositive ? 'text-emerald-400' : 'text-red-400'
+                    }`}
                 >
                   {formatRs(data.netProfit)}
                 </div>
@@ -498,9 +495,8 @@ export default function DashboardTab({ onNavigate, onToast }) {
                           {formatRs(row.liveCost + row.expenses)}
                         </td>
                         <td
-                          className={`py-2.5 text-right font-bold whitespace-nowrap ${
-                            row.profit >= 0 ? 'text-emerald-700' : 'text-[#C0392B]'
-                          }`}
+                          className={`py-2.5 text-right font-bold whitespace-nowrap ${row.profit >= 0 ? 'text-emerald-700' : 'text-[#C0392B]'
+                            }`}
                         >
                           {formatRs(row.profit)}
                         </td>
@@ -535,11 +531,10 @@ export default function DashboardTab({ onNavigate, onToast }) {
                       <div className="flex items-center justify-between text-xs">
                         <div className="flex items-center gap-2 font-semibold text-slate-800">
                           <span
-                            className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold ${
-                              idx === 0
-                                ? 'bg-amber-100 text-amber-800'
-                                : 'bg-slate-100 text-slate-600'
-                            }`}
+                            className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold ${idx === 0
+                              ? 'bg-amber-100 text-amber-800'
+                              : 'bg-slate-100 text-slate-600'
+                              }`}
                           >
                             {idx + 1}
                           </span>
@@ -556,9 +551,8 @@ export default function DashboardTab({ onNavigate, onToast }) {
                       </div>
                       <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
                         <div
-                          className={`h-full rounded-full ${
-                            idx === 0 ? 'bg-[#C0392B]' : 'bg-slate-700'
-                          }`}
+                          className={`h-full rounded-full ${idx === 0 ? 'bg-[#C0392B]' : 'bg-slate-700'
+                            }`}
                           style={{ width: `${pct}%` }}
                         />
                       </div>
