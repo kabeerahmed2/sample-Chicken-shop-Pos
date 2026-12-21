@@ -330,6 +330,57 @@ app.put('/api/cuts/bulk', (req, res) => {
 });
 
 // 3. DAILY MANDI / CRATES INTAKE, WASTAGE & EXPENSES
+app.get('/api/mandi-history', (req, res) => {
+  try {
+    const dates = db.prepare(`
+      SELECT DISTINCT d FROM (
+        SELECT intake_date AS d FROM crate_intakes
+        UNION
+        SELECT entry_date AS d FROM daily_wastage
+        UNION
+        SELECT expense_date AS d FROM daily_expenses
+      )
+      ORDER BY d DESC
+    `).all();
+
+    const cratesStmt = db.prepare('SELECT * FROM crate_intakes WHERE intake_date = ? ORDER BY id DESC');
+    const wastageStmt = db.prepare('SELECT * FROM daily_wastage WHERE entry_date = ? ORDER BY id DESC');
+    const expensesStmt = db.prepare('SELECT * FROM daily_expenses WHERE expense_date = ? ORDER BY id DESC');
+
+    const history = dates.map(({ d }) => {
+      const crates = cratesStmt.all(d);
+      const wastage = wastageStmt.all(d);
+      const expenses = expensesStmt.all(d);
+
+      const totalCrates = crates.reduce((s, c) => s + Number(c.crates_count || 0), 0);
+      const totalBirds = crates.reduce((s, c) => s + Number(c.birds_count || 0), 0);
+      const totalLiveKg = Number(crates.reduce((s, c) => s + Number(c.live_weight_kg || 0), 0).toFixed(2));
+      const totalLiveCost = Math.round(crates.reduce((s, c) => s + Number(c.total_cost || 0), 0));
+      const totalWastageKg = Number(wastage.reduce((s, w) => s + Number(w.wastage_kg || 0), 0).toFixed(2));
+      const totalClosingStock = Math.round(wastage.reduce((s, w) => s + Number(w.closing_stock_value || 0), 0));
+      const totalExpenses = Math.round(expenses.reduce((s, ex) => s + Number(ex.amount || 0), 0));
+
+      return {
+        date: d,
+        totalCrates,
+        totalBirds,
+        totalLiveKg,
+        totalLiveCost,
+        totalWastageKg,
+        totalClosingStock,
+        totalExpenses,
+        crates,
+        wastage,
+        expenses,
+      };
+    });
+
+    res.json(history);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 app.get('/api/crates', (req, res) => {
   const date = req.query.date;
   const rows = date

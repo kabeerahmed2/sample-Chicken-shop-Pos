@@ -22,6 +22,7 @@ export const api = {
   createCut: (body) => request('/cuts', { method: 'POST', body: JSON.stringify(body) }),
   updateCutsBulk: (updates) => request('/cuts/bulk', { method: 'PUT', body: JSON.stringify({ updates }) }),
 
+  getMandiHistory: () => request('/mandi-history'),
   getCrates: (date) => request(`/crates${date ? `?date=${encodeURIComponent(date)}` : ''}`),
   createCrate: (body) => request('/crates', { method: 'POST', body: JSON.stringify(body) }),
   deleteCrate: (id) => request(`/crates/${id}`, { method: 'DELETE' }),
