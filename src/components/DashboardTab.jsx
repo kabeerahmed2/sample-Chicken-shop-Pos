@@ -91,7 +91,7 @@ export default function DashboardTab({ onNavigate, onToast }) {
   };
 
   const handleDownloadCsv = () => {
-    window.location.href = '/api/export/bills-csv';
+    api.downloadBillsCsv(getTodayStr());
     if (onToast) onToast('Saari parchiyon ki CSV download ho rahi hai!');
   };
 

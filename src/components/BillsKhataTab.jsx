@@ -418,7 +418,7 @@ export default function BillsKhataTab({ onToast }) {
             <div className="flex gap-2">
               <button
                 onClick={() => {
-                  window.location.href = '/api/export/bills-csv';
+                  api.downloadBillsCsv(getTodayStr());
                   onToast('Bills CSV download ho rahi hai!');
                 }}
                 className="inline-flex items-center gap-1.5 rounded-xl bg-white/15 px-3 py-2 text-xs font-bold text-white hover:bg-white/25 active:scale-95 transition"
